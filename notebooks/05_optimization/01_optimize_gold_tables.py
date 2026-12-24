@@ -1,3 +1,4 @@
+# Databricks notebook source
 dbutils.widgets.text("catalog", "ue_marketplace_lakehouse_dev", "Unity Catalog catalog")
 catalog = dbutils.widgets.get("catalog")
 

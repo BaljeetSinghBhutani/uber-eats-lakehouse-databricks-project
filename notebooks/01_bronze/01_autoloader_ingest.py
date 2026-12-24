@@ -1,3 +1,4 @@
+# Databricks notebook source
 # COMMAND ----------
 from pyspark.sql import functions as F
 

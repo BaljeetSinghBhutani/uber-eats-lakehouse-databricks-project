@@ -1,5 +1,9 @@
+# Databricks notebook source
+
 # dbutils - databricks utility package
 
+
+# COMMAND ----------
 dbutils.widgets.text("catalog", "ue_marketplace_lakehouse_dev", "Unity Catalog catalog")
 catalog = dbutils.widgets.get("catalog")
 
@@ -7,7 +11,7 @@ catalog = dbutils.widgets.get("catalog")
 schemas = ["bronze", "silver", "gold", "dq", "audit", "config"]
 bronze_volumes = ["landing_volume", "checkpoint_volume", "schema_volume", "artifact_volume"]
 
-
+# COMMAND ----------
 try:
     spark.sql(f"CREATE CATALOG IF NOT EXISTS {catalog}")
 except Exception as e:
@@ -21,7 +25,7 @@ for schema_name in schemas:
 for volume_name in bronze_volumes:
     spark.sql(f"CREATE VOLUME IF NOT EXISTS {catalog}.bronze.{volume_name}")
     
-    
+# COMMAND ----------   
     
 # create few of the tables for metadata and audit purpose
 
