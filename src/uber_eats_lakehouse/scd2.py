@@ -1,7 +1,7 @@
 from __future__  import annotations
 
-from hashlib import sha256
-from typing import Iterable
+# from hashlib import sha256
+# from typing import Iterable
 
 
 def build_hash_expression(columns: list[str]) -> str:
